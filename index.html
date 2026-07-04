@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Hobbies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Global Reset & Default Deepspace Variables --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Deepspace Theme Palette */
+            --bg-color: #0f172a;       
+            --card-bg: #1e293b;        
+            --text-main: #f8fafc;      
+            --text-muted: #94a3b8;     
+            --accent-color: #8b5cf6;   
+            --border-color: rgba(255, 255, 255, 0.03);
+            --hover-border: rgba(255, 255, 255, 0.2);
+            --shadow-glow: rgba(0, 0, 0, 0.5);
+            --wheel-border: #8b5cf6;
+        }
+
+        /* --- Cyberpunk Theme Overrides --- */
+        [data-theme="cyberpunk"] {
+            --bg-color: #0d0714;       
+            --card-bg: #170b24;        
+            --text-main: #00ffff;      
+            --text-muted: #ff007f;     
+            --accent-color: #ffff00;   
+            --border-color: rgba(255, 0, 127, 0.2);
+            --hover-border: #00ffff;   
+            --shadow-glow: rgba(0, 255, 255, 0.35);
+            --wheel-border: #ff007f;
+        }
+
+        html {
+            scroll-behavior: smooth;   
+            scroll-padding-top: 100px; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding-bottom: 30vh; 
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* --- Pure CSS Prism Progress Bar Container (Left Side) --- */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0; 
+            width: 6px; 
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.03);
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 0%; 
+            background: linear-gradient(
+                to bottom, 
+                #ff6b6b, #feca57, #1dd1a1, #54a0ff, #5f27cd, #ff6b6b
+            );
+            background-size: 100% 400%;
+            animation: prismGlimmer 8s linear infinite;
+            transition: height 0.1s linear; 
+        }
+
+        /* --- Prism / Rainbow Font Effect --- */
+        .prism-text {
+            background: linear-gradient(
+                90deg, 
+                #ff6b6b, #feca57, #1dd1a1, #10ac84, #54a0ff, #5f27cd, #ff6b6b
+            );
+            background-size: 400% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: prismGlimmer 8s linear infinite;
+        }
+
+        @keyframes prismGlimmer {
+            0% { background-position: 50% 0%; }
+            100% { background-position: 50% 400%; }
+        }
+
+        /* --- Header / Nav --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 10%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0));
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        [data-theme="cyberpunk"] header {
+            background: linear-gradient(to bottom, rgba(13, 7, 20, 0.95), rgba(13, 7, 20, 0));
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            margin-left: 10px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.2rem 0;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #8b5cf6, #1dd1a1);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* --- Theme Switcher Button Style --- */
+        .theme-toggle-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid var(--text-muted);
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-toggle-btn:hover {
+            border-color: var(--text-main);
+            box-shadow: 0 0 10px var(--accent-color);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem 3rem 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            transition: color 0.4s ease;
+        }
+
+        /* --- Interactive Folder Container Styling --- */
+        .hobby-folder {
+            max-width: 1100px;
+            margin: 1rem auto;
+            padding: 0 2rem;
+        }
+
+        .folder-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            list-style: none; 
+            text-align: center;
+            padding: 1.2rem;
+            border: 2px dashed var(--text-muted);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .folder-title::-webkit-details-marker {
+            display: none; 
+        }
+
+        .folder-title:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.01);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.15);
+        }
+
+        /* Smooth Reveal transition configuration */
+        .hobby-folder[open] .folder-content {
+            animation: folderReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes folderReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Interactive Spinner Wheel Section --- */
+        .wheel-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2.5rem auto 1rem auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            max-width: 500px;
+            position: relative;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin-bottom: 1.5rem;
+        }
+
+        /* The Spinner Pin/Indicator Pointer at Top */
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 25px solid #ff4757;
+            z-index: 10;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+        }
+
+        /* The canvas element that builds the visual sections */
+        #wheelCanvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid var(--wheel-border);
+            box-shadow: 0 10px 30px var(--shadow-glow);
+            transition: transform 4s cubic-bezier(0.1, 0.8, 0.1, 1), border-color 0.4s ease;
+        }
+
+        .spin-btn {
+            background: linear-gradient(135deg, #8b5cf6, #54a0ff);
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        [data-theme="cyberpunk"] .spin-btn {
+            background: linear-gradient(135deg, #ff007f, #ffff00);
+            color: #0d0714;
+            box-shadow: 0 5px 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .spin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.6);
+        }
+
+        .spin-btn:disabled {
+            background: #475569;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .doom-subtitle {
+            margin-top: 0.6rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        #resultDisplay {
+            margin-top: 1.2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-height: 30px;
+            text-align: center;
+        }
+
+        /* Flash glow highlight animation for targeted card element */
+        .highlight-card {
+            animation: cardFlash 0.5s ease infinite alternate;
+        }
+
+        @keyframes cardFlash {
+            from {
+                border-color: var(--accent-color);
+                box-shadow: 0 0 10px var(--accent-color);
+            }
+            to {
+                border-color: #ff6b6b;
+                box-shadow: 0 0 30px #ff6b6b;
+                transform: scale(1.03);
+            }
+        }
+
+        /* --- Grid Container --- */
+        .container {
+            padding: 2.5rem 0 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* --- Hobby Cards with Background Image Layers --- */
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        border-color 0.4s ease, 
+                        background-color 0.4s ease, 
+                        box-shadow 0.4s ease; 
+            position: relative;
+            overflow: hidden; 
+            z-index: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            mix-blend-mode: overlay; 
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            z-index: -1; 
+        }
+
+        #movies::before { background-image: url('project.png'); } 
+        #anime::before { background-image: url('One.jpg'); }  
+        #reels::before { background-image: url('https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80'); }  
+        #chess::before { background-image: url('https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=600&q=80'); }  
+        #gaming::before { background-image: url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80'); } 
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        /* --- Hover State Modifications --- */
+        .card:hover {
+            transform: translateY(-10px); 
+            border-color: var(--hover-border); 
+            box-shadow: 0 25px 50px var(--shadow-glow); 
+        }
+
+        .card:hover::before {
+            opacity: 0.35; 
+            transform: scale(1.1);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.25) rotate(8deg); 
+        }
+
+        .card:hover h2 {
+            color: #fff;
+        }
+
+        [data-theme="cyberpunk"] .card:hover h2 {
+            color: var(--accent-color);
+        }
+
+        .card:hover p {
+            color: #e2e8f0; 
+        }
+
+        [data-theme="cyberpunk"] .card:hover p {
+            color: #fff;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            header { 
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem 5%; 
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <header>
+        <div class="logo prism-text">My Space</div>
+        <nav>
+            <a href="#movies">Movies</a>
+            <a href="#anime">Anime</a>
+            <a href="#reels">Reels</a>
+            <a href="#chess">Chess</a>
+            <a href="#gaming">Gaming</a>
+            <button class="theme-toggle-btn" id="themeToggle">Deepspace</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 class="prism-text">Welcome to My Digital Couch</h1>
+        <p>A minimalist look into how I kill time, chase stories, strategize, and scroll endlessly.</p>
+    </section>
+
+    <details class="hobby-folder" id="folderElement">
+        <summary class="folder-title prism-text" id="folderTitle">📁 Open My Hobbies Folder</summary>
+        
+        <div class="folder-content">
+            
+            <section class="wheel-section">
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer"></div>
+                    <canvas id="wheelCanvas" width="500" height="500"></canvas>
+                </div>
+                <button class="spin-btn" id="spinBtn">Spin The Wheel</button>
+                <p class="prism-text doom-subtitle">Spin the wheel of doom &lt;3</p>
+                <div id="resultDisplay" class="prism-text"></div>
+            </section>
+
+            <main class="container">
+                
+                <div class="card" id="movies">
+                    <div class="card-icon">🎬</div>
+                    <h2>Hollywood Movies</h2>
+                    <p>From mind-bending sci-fi thrillers to classic cinema. There's nothing better than getting lost in a high-production cinematic universe like Project Hail Mary.</p>
+                </div>
+
+                <div class="card" id="anime">
+                    <div class="card-icon">⛩️</div>
+                    <h2>Watching Anime</h2>
+                    <p>Shonen hype, deep plots, incredible animation, and unforgettable soundtracks. Sailing across grand lines with absolute masterpieces like One Piece.</p>
+                </div>
+
+                <a href="https://www.instagram.com/reels/" target="_blank" style="text-decoration: none; display: block;">
+                    <div class="card" id="reels">
+                        <div class="card-icon">📱</div>
+                        <h2>Doom Scrolling</h2>
+                        <p>The ultimate modern trap. Just one more Instagram reel turns into a two-hour deep dive into random memes, cooking hacks, and chaotic shitposts.</p>
+                    </div>
+                </a>
+
+                <div class="card" id="chess">
+                    <div class="card-icon">👑</div>
+                    <h2>Playing Chess</h2>
+                    <p>A battlefield of minds. Whether it's rapid blunders online or calculation deep dives, trying to outsmart opponents 64 squares at a time is addictive.</p>
+                </div>
+
+                <div class="card" id="gaming">
+                    <div class="card-icon">🎮</div>
+                    <h2>Online Gaming</h2>
+                    <p>Clutching 1v3 moments, ranking up with the squad, or just exploring vast open worlds. It's the ultimate mix of competition and digital escape.</p>
+                </div>
+
+            </main>
+        </div>
+    </details>
+
+    <footer>
+        <p>© 2026 Crafted with pure HTML & CSS & love &lt;3</p>
+    </footer>
+
+    <script>
+        // --- Scroll Tracking Logic ---
+        window.onscroll = function() { updateProgressBar() };
+
+        function updateProgressBar() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.height = scrolled + "%";
+        }
+
+        // --- Aesthetic Theme Swap Logic ---
+        const toggleBtn = document.getElementById('themeToggle');
+        
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'cyberpunk') {
+                document.documentElement.removeAttribute('data-theme');
+                toggleBtn.textContent = 'Deepspace';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'cyberpunk');
+                toggleBtn.textContent = 'Cyberpunk';
+            }
+            drawWheel(); 
+        });
+
+        // --- Folder Title Text Switching Logic ---
+        const folderElement = document.getElementById('folderElement');
+        const folderTitle = document.getElementById('folderTitle');
+
+        folderElement.addEventListener('toggle', () => {
+            if (folderElement.open) {
+                folderTitle.textContent = '📂 Close My Hobbies Folder';
+            } else {
+                folderTitle.textContent = '📁 Open My Hobbies Folder';
+            }
+        });
+
+        // --- Fortune Spinner Wheel Engine Logic ---
+        const hobbies = [
+            { name: "Movies", id: "movies", colorDeep: "#ff6b6b", colorCyber: "#ff007f" },
+            { name: "Anime", id: "anime", colorDeep: "#feca57", colorCyber: "#ffff00" },
+            { name: "Reels", id: "reels", colorDeep: "#1dd1a1", colorCyber: "#00ffff" },
+            { name: "Chess", id: "chess", colorDeep: "#54a0ff", colorCyber: "#ff007f" },
+            { name: "Gaming", id: "gaming", colorDeep: "#5f27cd", colorCyber: "#ffff00" }
+        ];
+
+        const canvas = document.getElementById("wheelCanvas");
+        const ctx = canvas.getContext("2d");
+        const spinBtn = document.getElementById("spinBtn");
+        const resultDisplay = document.getElementById("resultDisplay");
+        
+        let currentRotation = 0;
+
+        function drawWheel() {
+            const isCyber = document.documentElement.getAttribute('data-theme') === 'cyberpunk';
+            const size = canvas.width;
+            const center = size / 2;
+            const sliceAngle = (2 * Math.PI) / hobbies.length;
+
+            ctx.clearRect(0, 0, size, size);
+
+            hobbies.forEach((hobby, i) => {
+                const angle = i * sliceAngle;
+                ctx.fillStyle = isCyber ? hobby.colorCyber : hobby.colorDeep;
+                
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, center - 10, angle, angle + sliceAngle);
+                ctx.lineTo(center, center);
+                ctx.fill();
+
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(angle + sliceAngle / 2);
+                ctx.textAlign = "right";
+                ctx.fillStyle = isCyber ? "#0d0714" : "#ffffff";
+                ctx.font = "bold 26px 'Inter', sans-serif";
+                ctx.fillText(hobby.name, center - 40, 10);
+                ctx.restore();
+            });
+        }
+
+        function spinWheel() {
+            hobbies.forEach(h => {
+                document.getElementById(h.id).classList.remove("highlight-card");
+            });
+
+            spinBtn.disabled = true;
+            resultDisplay.textContent = "Spinning up options...";
+
+            const randomDegrees = Math.floor(Math.random() * 360);
+            const extraSpins = (Math.floor(Math.random() * 5) + 5) * 360;
+            
+            currentRotation += extraSpins + randomDegrees;
+            canvas.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                spinBtn.disabled = false;
+                
+                const netDegrees = (currentRotation % 360);
+                const sliceAngleDegrees = 360 / hobbies.length;
+                
+                let targetIndex = Math.floor((360 - netDegrees + 270) % 360 / sliceAngleDegrees);
+                const selectedHobby = hobbies[targetIndex];
+
+                resultDisplay.textContent = `Today's Choice: Go for ${selectedHobby.name}!`;
+
+                const targetCard = document.getElementById(selectedHobby.id);
+                targetCard.classList.add("highlight-card");
+                
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 4000); 
+        }
+
+        spinBtn.addEventListener("click", spinWheel);
+        drawWheel();
+    </script>
+
+</body>
+</html>
